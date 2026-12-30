@@ -22,26 +22,34 @@
   <button id="toggle" class="toggle" type="button" aria-pressed="true"><span class="toggle-icon">✧</span><span id="toggle-label">Festive effects</span><span class="switch"></span></button>
 </header>
 <main id="home">
-  <section class="hero">
+
+  <section class="hero" aria-label="New Year celebration">
     <div class="hero-inner">
-      <div id="season-label" class="season"><span>✦</span> THE COUNTDOWN TO 2027 <span>✦</span></div>
-      <div class="year-art" aria-hidden="true"><span class="flare flare-l">✧</span><span id="year-art">2027</span><span class="flare flare-r">✦</span></div>
-      <p class="eyebrow">A NEW YEAR. A NEW BEGINNING.</p>
-      <h1>Hi, I'm <span>Gopal Krishna</span><br>Basudevan.</h1>
-      <p class="intro">Software engineer building meaningful digital experiences, fintech solutions and technology for a better tomorrow.</p>
+      <div id="season-label" class="season"><span>✦</span> THE COUNTDOWN TO <span id="year-art">2027</span> <span>✦</span></div>
+      <section class="countdown" id="countdown" aria-label="New Year countdown">
+        <h1 id="countdown-title">2027 begins in</h1>
+        <div class="numbers" role="timer" aria-label="Time remaining until New Year">
+          <div class="number"><strong id="days">00</strong><span>DAYS</span></div><b>:</b>
+          <div class="number"><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
+          <div class="number"><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b>
+          <div class="number"><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <div class="countdown-copy"><span class="live"><span></span> LIVE COUNTDOWN · IST</span><p id="countdown-description">January 1, 2027 · Midnight in India</p></div>
+      </section>
       <div class="actions">
-        <a class="primary" href="https://www.linkedin.com/in/gopal-krishna-basudevan-7b161215b/" target="_blank" rel="noopener">Let's connect</a>
-        <button class="secondary" id="preview" type="button"><span aria-hidden="true">✺</span> Preview celebration</button>
+        <button class="primary" id="preview" type="button"><span aria-hidden="true">✺</span> Preview celebration</button>
+        <a class="secondary" href="https://www.linkedin.com/in/gopal-krishna-basudevan-7b161215b/" target="_blank" rel="noopener">Let's connect</a>
       </div>
     </div>
-  </section>
-  <section class="countdown" id="countdown" aria-label="New Year countdown">
-    <div class="countdown-copy"><span class="live"><span></span> LIVE COUNTDOWN · IST</span><h2 id="countdown-title">Until the next chapter.</h2><p id="countdown-description">January 1, 2027 · Midnight in India</p></div>
-    <div class="numbers" role="timer" aria-label="Time remaining until New Year">
-      <div class="number"><strong id="days">00</strong><span>DAYS</span></div><b>:</b>
-      <div class="number"><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
-      <div class="number"><strong id="minutes">00</strong><span>MIN</span></div><b>:</b>
-      <div class="number"><strong id="seconds">00</strong><span>SEC</span></div>
+    <div class="cinematic" id="cinematic">
+      <canvas id="show-scene" aria-hidden="true"></canvas>
+      <div class="scene-top"><span class="show-live"><span></span> Animated celebration</span><button id="replay" type="button" class="replay"><span aria-hidden="true">↻</span> Replay show</button></div>
+      <div id="launch-note" class="launch-note" aria-hidden="true"><span class="launch-dot"></span> <span id="launch-status">ISRO-inspired launch</span></div>
+      <span class="fiction-note">Fictional animated spectacle · India spaceflight tribute</span>
+    </div>
+    <div class="intro-block">
+      <h2>Hi, I'm <span>Gopal Krishna Basudevan.</span></h2>
+      <p class="intro">Software engineer building meaningful digital experiences, fintech solutions and technology for a better tomorrow.</p>
     </div>
   </section>
   <section class="details" id="about">
@@ -63,5 +71,6 @@
   </div>
 </dialog>
 <script src="app.js"></script>
+<script src="show.js"></script>
 </body>
 </html>

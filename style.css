@@ -64,3 +64,50 @@ dialog::backdrop{background:#1430475e;backdrop-filter:blur(3px)}
 .greeting-inner h2 span{color:#a77920}
 .greeting-inner p:not(.greeting-eyebrow):not(.preview-label){color:#536a80}
 .signature strong{color:#976b18}
+
+/* Hero-first countdown and animated show */
+main{max-width:1240px;padding:0 34px}
+.hero{display:block;min-height:0;padding:55px 0 18px;text-align:center}
+.hero-inner{max-width:940px;margin:auto}
+.hero .season{font-size:13px;letter-spacing:.1em;padding:8px 17px}
+#season-label #year-art{font-size:inherit;font-weight:800;color:inherit}
+.hero .countdown{flex-direction:column;background:none;box-shadow:none;border:0;border-radius:0;gap:0;padding:10px 0 0;align-items:center}
+.hero .countdown h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4.1vw,53px);font-weight:400;line-height:1.04;letter-spacing:-.035em;color:#1a3149;margin:9px 0 19px}
+.hero .numbers{display:flex;gap:clamp(7px,2vw,26px);justify-content:center;align-items:center;width:100%}
+.hero .number{min-width:clamp(60px,12vw,156px);padding:10px 12px 13px;background:linear-gradient(155deg,#fff,#f0f7fc);border:1px solid #d4e1ea;border-radius:16px;box-shadow:0 9px 25px #395c8010}
+.hero .number strong{font-size:clamp(42px,7.7vw,95px);font-weight:700;line-height:1.0;color:#153147;font-variant-numeric:tabular-nums;letter-spacing:-.065em}
+.hero .number:last-child strong{color:#ba8522}
+.hero .number span{color:#52677c;font-size:11px;letter-spacing:.15em;padding-top:8px}
+.hero .numbers b{font-size:clamp(19px,3vw,37px);font-weight:400;color:#a4b5c2;margin-top:-20px}
+.hero .countdown-copy{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:14px 0 15px}
+.hero .countdown-copy .live{font-size:11px;letter-spacing:.08em}
+.hero .countdown-copy p{font-size:13px;margin:0}
+.hero .actions{margin-bottom:20px}
+.cinematic{position:relative;width:100%;height:clamp(295px,31vw,400px);overflow:hidden;isolation:isolate;clip-path:inset(0 round 19px);background:linear-gradient(#e3f4ff,#f8fbff 57%,#c1d7d7);border:1px solid #a4c9df77;box-shadow:0 15px 40px #487fbe1f}
+#show-scene{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.scene-top{position:absolute;top:15px;left:17px;right:17px;display:flex;justify-content:space-between;align-items:center;gap:9px;z-index:2;pointer-events:none}
+.show-live{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.02em;font-weight:700;padding:8px 11px;background:#ffffffdd;border:1px solid #d3e4ef;border-radius:30px;color:#29485c}
+.show-live>span,.launch-dot{display:inline-block;width:7px;height:7px;background:#2aab88;border-radius:50%;box-shadow:0 0 12px #2aab88}
+.replay{pointer-events:auto;display:flex;align-items:center;gap:7px;background:white;border:1px solid #c4d6e2;color:#25415b;font-size:13px;font-weight:700;padding:8px 12px;border-radius:7px;box-shadow:0 3px 10px #12344412}
+.replay:hover{background:#e9f5ff}
+.replay span{font-size:18px}
+.launch-note{position:absolute;top:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;background:#faffffdd;color:#344a60;padding:8px 11px;border:1px solid #d1e1ed;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.015em;white-space:nowrap}
+.launch-dot{background:#ed8d27;box-shadow:0 0 11px #f2ad5b}
+.fiction-note{position:absolute;bottom:8px;right:13px;color:#fff;background:#172e45b8;border-radius:4px;padding:5px 7px;font-size:11px;letter-spacing:.02em}
+.intro-block{padding:26px 0 8px}
+.intro-block h2{font-size:clamp(25px,3.2vw,39px);letter-spacing:-.035em;line-height:1.2;margin:0;color:#153147}
+.intro-block h2 span{color:#9c6d17}
+.intro-block p.intro{margin:10px auto 0}
+.details{padding-top:30px}
+.offseason .hero{min-height:0}
+.offseason .hero .season,.offseason .hero .countdown{display:flex}
+.effects-off .show-live>span{background:#8c9caf;box-shadow:none}
+.effects-off .replay{opacity:.65;cursor:default}
+@media(max-width:760px){
+main{padding:0 12px}.hero{padding:57px 0 12px}.hero .season{font-size:10px;letter-spacing:.08em}.hero .countdown h1{margin:8px 0 15px;font-size:34px}
+.hero .number{min-width:0;flex:1;max-width:90px;padding:11px 4px 9px;border-radius:9px}.hero .numbers{gap:5px}.hero .numbers b{font-size:17px}.hero .number strong{font-size:clamp(35px,10vw,58px)}.hero .number span{font-size:9px;letter-spacing:.06em}
+.hero .countdown-copy{gap:5px 12px;margin:12px 0 14px}.hero .countdown-copy p{font-size:11px}.hero .actions{margin-bottom:15px}.cinematic{height:310px;border-radius:12px;clip-path:inset(0 round 12px)}
+.scene-top{top:10px;left:8px;right:8px}.show-live{font-size:10px;padding:6px 7px}.replay{font-size:11px;padding:5px 7px}
+.launch-note{top:46px;font-size:10px;padding:6px 8px}.fiction-note{font-size:9px;right:5px;bottom:5px}
+.intro-block{padding:20px 6px 8px}.intro-block p.intro{font-size:15px}.details{padding:32px 7px}
+}

@@ -8,7 +8,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let enabled = !reduce.matches, age = 0, raf = 0, lastTime=0, modalYear=0, dialogPreview=false, currentYear = 0;
 const colors=['#e6a329','#0fa88b','#e95e77','#5196d4','#9c7ce4'];
 for(let i=0;i<52;i++){ const light=document.createElement('i');light.style.animationDelay=(i%7*.25)+'s';$('lights').append(light); }
-function setEffects(on){enabled=on;document.body.classList.toggle('effects-off',!on);$('toggle').setAttribute('aria-pressed',String(on));if(on&&!raf){lastTime=0;raf=requestAnimationFrame(draw);}else if(!on){ctx.clearRect(0,0,w,h);}}
+function setEffects(on){enabled=on;document.body.classList.toggle('effects-off',!on);window.dispatchEvent(new CustomEvent('festive-effects',{detail:on}));$('toggle').setAttribute('aria-pressed',String(on));if(on&&!raf){lastTime=0;raf=requestAnimationFrame(draw);}else if(!on){ctx.clearRect(0,0,w,h);}}
 $('toggle').onclick=()=>setEffects(!enabled);
 const canvas=$('effects'),ctx=canvas.getContext('2d');
 let w=0,h=0,flakes=[],particles=[],burstUntil=0;
@@ -34,7 +34,7 @@ $('celebrate').onclick=()=>{greeting.close();confetti();};
 greeting.addEventListener('close',()=>{document.body.classList.remove('previewing');});
 greeting.addEventListener('click',e=>{if(e.target===greeting)greeting.close()});
 function rememberGreeting(year){try{if(localStorage.getItem('gkb-newyear-'+year))return false;localStorage.setItem('gkb-newyear-'+year,'shown');return true;}catch{return modalYear!==year||dialogPreview;}}
-let priorMode='';
+let priorMode='',lastCountdownBurstSecond=-1;
 function tick(now = new Date()){
  const {year,month,day}=getIndianDate(now);
  const celebrating=month===1&&day<=5;
@@ -45,8 +45,8 @@ function tick(now = new Date()){
  $('year-art').textContent=seasonYear;
  const mode=celebrating?'celebrating':festive?'countdown':'offseason';
  if(mode!==priorMode){
-  $('season-label').innerHTML=celebrating?'✦ &nbsp; HAPPY NEW YEAR '+year+' &nbsp; ✦':'✦ &nbsp; THE COUNTDOWN TO '+seasonYear+' &nbsp; ✦';
-  $('countdown-title').textContent=celebrating?'Welcome to '+year+'!':'Until the next chapter.';
+  $('season-label').innerHTML=celebrating?'✦ &nbsp; HAPPY NEW YEAR <span id="year-art">'+year+'</span> &nbsp; ✦':'✦ &nbsp; THE COUNTDOWN TO <span id="year-art">'+seasonYear+'</span> &nbsp; ✦';
+  $('countdown-title').textContent=celebrating?'Happy New Year '+year+'!':seasonYear+' begins in';
   $('countdown-description').textContent=celebrating?'Wishing you an extraordinary year ahead.':'January 1, '+seasonYear+' · Midnight in India';
   $('countdown').querySelector('.live').innerHTML=celebrating?'✦ &nbsp; A NEW YEAR BEGINS':'<span></span> LIVE COUNTDOWN · IST';
   $('countdown').querySelector('.numbers').hidden=celebrating;
@@ -57,6 +57,8 @@ function tick(now = new Date()){
  const diff=Math.max(0,Math.ceil((targetFor(seasonYear).getTime()-now.getTime())/1000));
  const vals=[Math.floor(diff/86400),Math.floor(diff%86400/3600),Math.floor(diff%3600/60),diff%60];
  ['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));
+ if(diff>0&&diff<=10&&diff!==lastCountdownBurstSecond&&enabled&&!reduce.matches)window.dispatchEvent(new CustomEvent('countdown-firework',{detail:{second:diff}}));
+ lastCountdownBurstSecond=diff<=10?diff:-1;
  if(celebrating&&rememberGreeting(year))showGreeting(year,false);
 }
 tick();setInterval(tick,250);
