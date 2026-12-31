@@ -16,7 +16,7 @@ FEATURES
 index.html: main countdown, festive controls, portfolio and greeting popup
 style.css: light-mode design, responsive layout, festive animations
 app.js: IST live countdown, final-10-second firework triggers, Santa cursor, snowfall and New Year popup
-show.js: looping original fictional tank battle, anime-style fighter clashes, spaceflight-inspired rocket launch and celebratory firework bursts
+show.js: looping fictional action show, full-page random anime-style fighter movement/clashes, spaceflight-inspired rocket launch and celebratory firework bursts
 celebration-sprites.png: original AI-generated transparent animation sprite atlas
 Replay show restarts the 12.4-second show. Festive effects toggle pauses/resumes animation.
 This is a fictional visual celebration, not actual military or ISRO footage. The New Year greeting triggers once per browser during January 1–5; use Preview celebration to test it early.

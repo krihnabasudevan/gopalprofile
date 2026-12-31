@@ -103,6 +103,9 @@ main{max-width:1240px;padding:0 34px}
 .offseason .hero .season,.offseason .hero .countdown{display:flex}
 .effects-off .show-live>span{background:#8c9caf;box-shadow:none}
 .effects-off .replay{opacity:.65;cursor:default}
+#fight-scene{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.62}
+.effects-off #fight-scene{opacity:0}
+footer{position:relative;z-index:1}
 @media(max-width:760px){
 main{padding:0 12px}.hero{padding:57px 0 12px}.hero .season{font-size:10px;letter-spacing:.08em}.hero .countdown h1{margin:8px 0 15px;font-size:34px}
 .hero .number{min-width:0;flex:1;max-width:90px;padding:11px 4px 9px;border-radius:9px}.hero .numbers{gap:5px}.hero .numbers b{font-size:17px}.hero .number strong{font-size:clamp(35px,10vw,58px)}.hero .number span{font-size:9px;letter-spacing:.06em}

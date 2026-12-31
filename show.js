@@ -4,6 +4,8 @@ const canvas = document.getElementById('show-scene');
 const stage = document.getElementById('cinematic');
 const replay = document.getElementById('replay');
 const launchStatus = document.getElementById('launch-status');
+const fightCanvas = document.getElementById('fight-scene');
+const fightCtx = fightCanvas && fightCanvas.getContext('2d');
 if (!canvas || !stage) return;
 const ctx = canvas.getContext('2d');
 if (!ctx) return;
@@ -24,6 +26,68 @@ const noise = n => { const x=Math.sin(n*127.1+43.7)*43758.5453; return x-Math.fl
 let W=0,H=0,dpr=1,clock=1.4,last=0,frame=0,visible=true,celebrationBursts=[];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let effectsOn = !document.body.classList.contains('effects-off') && !reduced.matches;
+let fightWidth=0,fightHeight=0,fightDpr=1,fightTimer=0,fightFrame=0,fightStarted=0,fightY=.4;
+function resizeFight(){
+  if(!fightCanvas||!fightCtx)return;
+  fightWidth=innerWidth;fightHeight=innerHeight;fightDpr=Math.min(2,devicePixelRatio||1);
+  fightCanvas.width=Math.round(fightWidth*fightDpr);fightCanvas.height=Math.round(fightHeight*fightDpr);
+  fightCtx.setTransform(fightDpr,0,0,fightDpr,0,0);
+}
+function clearFight(){if(fightCtx)fightCtx.clearRect(0,0,fightWidth,fightHeight);}
+function drawFightCharacter(key,x,y,size,angle,alpha,flip){
+  const source=atlas[key];fightCtx.save();fightCtx.globalAlpha=alpha;
+  fightCtx.translate(x+size/2,y+size/2);fightCtx.rotate(angle);if(flip)fightCtx.scale(-1,1);
+  fightCtx.shadowColor=key==='blue'?'#169cff':'#ff8c28';fightCtx.shadowBlur=size*.12;
+  if(ready)fightCtx.drawImage(sprite,...source,-size/2,-size/2,size,size);
+  fightCtx.restore();
+}
+function fightFlash(x,y,radius,alpha){
+  if(alpha<=0)return;
+  const glow=fightCtx.createRadialGradient(x,y,0,x,y,radius);
+  glow.addColorStop(0,'rgba(255,255,230,.98)');glow.addColorStop(.25,'rgba(255,199,66,.85)');glow.addColorStop(1,'rgba(255,165,30,0)');
+  fightCtx.save();fightCtx.globalAlpha=alpha;fightCtx.fillStyle=glow;fightCtx.beginPath();fightCtx.arc(x,y,radius,0,tau);fightCtx.fill();
+  fightCtx.strokeStyle='#fff5bf';fightCtx.lineWidth=2;fightCtx.beginPath();fightCtx.arc(x,y,radius*.7,0,tau);fightCtx.stroke();
+  for(let i=0;i<10;i++){
+    const a=i*tau/10+fightStarted,x1=x+Math.cos(a)*radius*.42,y1=y+Math.sin(a)*radius*.42;
+    fightCtx.beginPath();fightCtx.moveTo(x1,y1);fightCtx.lineTo(x+Math.cos(a)*radius,y+Math.sin(a)*radius);fightCtx.stroke();
+  }
+  fightCtx.restore();
+}
+function drawFight(now){
+  fightFrame=0;
+  if(!effectsOn||document.hidden||!fightCtx)return;
+  const elapsed=(now-fightStarted)/1000,duration=3.3,size=Math.min(fightHeight*.25,fightWidth<600?150:215);
+  clearFight();
+  if(elapsed>=duration){scheduleFight(2200+Math.random()*4200);return;}
+  const centerX=fightWidth*.5,centerY=fightHeight*fightY;
+  const firstHit=smooth((elapsed-.72)/.18)*(1-smooth((elapsed-1.03)/.24));
+  const secondHit=smooth((elapsed-1.72)/.18)*(1-smooth((elapsed-2.05)/.24));
+  const approach=smooth(elapsed/.75);
+  const spread=lerp(fightWidth*.56,size*.38,approach)+firstHit*size*.27+secondHit*size*.22;
+  const jump=Math.sin(elapsed*5.5)*size*.045*Math.min(1,approach);
+  const fade=Math.min(smooth(elapsed/.16),1-smooth((elapsed-2.83)/.45));
+  const leftX=centerX-spread-size/2,rightX=centerX+spread-size/2;
+  const tilt=(firstHit+secondHit)*.18;
+  fightCtx.save();fightCtx.globalAlpha=fade*.55;fightCtx.strokeStyle='#40a9f5';fightCtx.lineWidth=3;fightCtx.lineCap='round';
+  fightCtx.beginPath();fightCtx.moveTo(leftX+size*.13,centerY+size*.65-jump);fightCtx.lineTo(leftX-size*.18,centerY+size*.72-jump);fightCtx.stroke();
+  fightCtx.strokeStyle='#f49738';fightCtx.beginPath();fightCtx.moveTo(rightX+size*.88,centerY+size*.65+jump);fightCtx.lineTo(rightX+size*1.18,centerY+size*.72+jump);fightCtx.stroke();fightCtx.restore();
+  drawFightCharacter('blue',leftX,centerY-size*.5-jump,size,-tilt,fade,false);
+  drawFightCharacter('orange',rightX,centerY-size*.5+jump,size,tilt,fade,false);
+  fightFlash(centerX,centerY,size*(.23+Math.max(firstHit,secondHit)*.14),Math.max(firstHit,secondHit)*fade);
+  fightFrame=requestAnimationFrame(drawFight);
+}
+function scheduleFight(delay=1800+Math.random()*4200){
+  if(!effectsOn||document.hidden||fightTimer||fightFrame||!fightCtx)return;
+  fightTimer=setTimeout(()=>{
+    fightTimer=0;if(!effectsOn||document.hidden)return;
+    fightStarted=performance.now();fightY=.17+Math.random()*.58;fightFrame=requestAnimationFrame(drawFight);
+  },delay);
+}
+function pauseFight(){
+  if(fightTimer){clearTimeout(fightTimer);fightTimer=0;}
+  if(fightFrame){cancelAnimationFrame(fightFrame);fightFrame=0;}
+  clearFight();
+}
 function resize(){
   const box=stage.getBoundingClientRect();
   W=Math.max(1,box.width);H=Math.max(1,box.height);dpr=Math.min(2,devicePixelRatio||1);
@@ -259,7 +323,7 @@ function start(){if(effectsOn&&visible&&!document.hidden&&!frame){last=0;frame=r
 function setEnabled(on){
   effectsOn=on&&!reduced.matches;
   replay.disabled=!effectsOn;
-  if(!effectsOn){if(frame)cancelAnimationFrame(frame);frame=0;last=0;render(clock);}else start();
+  if(!effectsOn){if(frame)cancelAnimationFrame(frame);frame=0;last=0;render(clock);pauseFight();}else{start();scheduleFight();}
 }
 sprite.onload=()=>{ready=true;render(clock);start();};
 sprite.onerror=()=>{console.warn('Celebration art could not load.');render(clock);};
@@ -277,8 +341,9 @@ window.addEventListener('countdown-firework',ev=>{
   render(clock);
 });
 reduced.addEventListener('change',()=>setEnabled(!document.body.classList.contains('effects-off')));
-document.addEventListener('visibilitychange',()=>{last=0;if(!document.hidden)start();});
+document.addEventListener('visibilitychange',()=>{last=0;if(!document.hidden){start();scheduleFight();}else pauseFight();});
 if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else addEventListener('resize',resize);
+addEventListener('resize',resizeFight);
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;if(visible)start();},{threshold:0}).observe(stage);
-resize();setEnabled(effectsOn);
+resize();resizeFight();setEnabled(effectsOn);
 })();
