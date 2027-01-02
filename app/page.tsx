@@ -179,6 +179,12 @@ export default function Home() {
                 <small>Explore my work</small>
               </span>
             </a>
+            <a href="https://buzzoraa.com/" target="_blank" rel="noopener noreferrer">
+              <span>
+                <strong>Buzzoraa</strong>
+                <small>Social engagement &amp; GTM platform</small>
+              </span>
+            </a>
             <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
               <span>
                 <strong>LinkedIn</strong>

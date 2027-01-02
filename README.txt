@@ -1,5 +1,5 @@
 GOPAL KRISHNA BASUDEVAN WEBSITE
-Next.js App Router • TypeScript • Vercel-ready
+Next.js App Router - TypeScript - Vercel-ready
 
 LOCAL DEVELOPMENT
 1. Install Node.js 20.9 or newer.
@@ -23,5 +23,5 @@ PROJECT
 - public/show.js: animated scene and random full-page fighter movement
 - public/celebration-sprites.png: transparent illustration atlas for the scene
 
-The page links to LinkedIn, Instagram, phone, Tranzactra AI, VAIDHI and the
-portfolio. Add the Buzzoraa app link after its public URL is available.
+The page links to LinkedIn, Instagram, phone, Tranzactra AI, VAIDHI, Buzzoraa
+and the portfolio.
